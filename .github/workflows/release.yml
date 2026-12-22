@@ -1,0 +1,127 @@
+name: Build and publish Aivanta releases
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, for example 1.0.1
+        required: true
+        default: 1.0.1
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    name: Build macOS DMG
+    runs-on: macos-14
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read release version
+        id: version
+        env:
+          REQUESTED_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+        shell: bash
+        run: |
+          version="${REQUESTED_VERSION#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Use a version like 1.0.1 or 1.1.0-beta.1" >&2
+            exit 1
+          fi
+          echo "value=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build universal macOS disk image
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: ./scripts/release.sh
+
+      - name: Name release asset
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        run: mv build/Aivanta.dmg "build/Aivanta-macOS-universal-v${VERSION}.dmg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aivanta-macOS
+          path: build/Aivanta-macOS-universal-v${{ steps.version.outputs.value }}.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+  windows:
+    name: Build standalone Windows executable
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Read release version
+        id: version
+        env:
+          REQUESTED_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+        shell: pwsh
+        run: |
+          $version = $env:REQUESTED_VERSION -replace '^v', ''
+          if ($version -notmatch '^\d+\.\d+\.\d+([.-][0-9A-Za-z.-]+)?$') {
+            throw "Use a version like 1.0.1 or 1.1.0-beta.1"
+          }
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Publish self-contained single-file executable
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
+        shell: pwsh
+        run: |
+          dotnet publish windows/Aivanta.Windows/Aivanta.Windows.csproj `
+            --configuration Release `
+            --runtime win-x64 `
+            --self-contained true `
+            --output publish `
+            -p:Version=$env:VERSION `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Move-Item publish/Aivanta.exe "dist/Aivanta-Windows-x64-v$env:VERSION.exe"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aivanta-Windows
+          path: dist/Aivanta-Windows-x64-v${{ steps.version.outputs.value }}.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub release
+    needs: [macos, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Aivanta-*
+          path: dist
+          merge-multiple: true
+
+      - name: Create release and upload installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.macos.outputs.version }}
+          GITHUB_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          tag="v${VERSION}"
+          gh release create "$tag" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Aivanta $tag" \
+            --generate-notes
