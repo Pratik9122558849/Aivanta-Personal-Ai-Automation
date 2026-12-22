@@ -1,0 +1,2 @@
+/Users/pratik/Documents/github_proj/ai_system_automation/swift/Aivanta/build/windows-publish/Aivanta.pdb
+/Users/pratik/Documents/github_proj/ai_system_automation/swift/Aivanta/build/windows-publish/Aivanta.exe

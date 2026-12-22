@@ -34,8 +34,6 @@ struct LucyCharacterView: View {
 
                 LucyLottieView()
                     .frame(width: size, height: size)
-                    // Lottie reports the source artboard's native size to AppKit;
-                    // scale its drawing down while keeping the Nova-sized layout box.
                     .scaleEffect(0.1)
                     .shadow(color: Color(white: 0.82).opacity(mood == .idle ? 0.08 : 0.18 + pulse * 0.16), radius: size * 0.13)
             }
@@ -48,7 +46,8 @@ struct LucyCharacterView: View {
 
 private struct LucyLottieView: NSViewRepresentable {
     func makeNSView(context: Context) -> LottieAnimationView {
-        let view = LottieAnimationView(animation: LottieAnimation.named("Lucy", bundle: .module))
+        let animation = LottieAnimation.named("Lucy", bundle: .module, subdirectory: "Resources")
+        let view = LottieAnimationView(animation: animation)
         view.wantsLayer = true
         view.layer?.backgroundColor = NSColor.clear.cgColor
         view.layer?.masksToBounds = false

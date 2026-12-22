@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/pratik/Documents/github_proj/ai_system_automation/swift/Aivanta/windows/Aivanta.Windows/Aivanta.Windows.csproj": {}
+  },
+  "projects": {
+    "/Users/pratik/Documents/github_proj/ai_system_automation/swift/Aivanta/windows/Aivanta.Windows/Aivanta.Windows.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/pratik/Documents/github_proj/ai_system_automation/swift/Aivanta/windows/Aivanta.Windows/Aivanta.Windows.csproj",
+        "projectName": "Aivanta",
+        "projectPath": "/Users/pratik/Documents/github_proj/ai_system_automation/swift/Aivanta/windows/Aivanta.Windows/Aivanta.Windows.csproj",
+        "packagesPath": "/Users/pratik/.nuget/packages/",
+        "outputPath": "/Users/pratik/Documents/github_proj/ai_system_automation/swift/Aivanta/windows/Aivanta.Windows/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/pratik/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0-windows"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0-windows7.0": {
+            "targetAlias": "net8.0-windows",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net8.0-windows7.0": {
+          "targetAlias": "net8.0-windows",
+          "dependencies": {
+            "Microsoft.NET.ILLink.Tasks": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[8.0.34, )",
+              "autoReferenced": true
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.34, 8.0.34]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
+              "version": "[8.0.34, 8.0.34]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            },
+            "Microsoft.WindowsDesktop.App": {
+              "privateAssets": "none"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/private/tmp/aivanta-dotnet8/sdk/8.0.428/PortableRuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x64": {
+          "#import": []
+        }
+      }
+    }
+  }
+}

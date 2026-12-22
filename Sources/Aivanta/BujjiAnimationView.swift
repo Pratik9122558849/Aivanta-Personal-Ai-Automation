@@ -11,7 +11,7 @@ struct BujjiAnimationView: NSViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeNSView(context: Context) -> LottieAnimationView {
-        let animation = LottieAnimation.named("Bujji", bundle: .module)
+        let animation = LottieAnimation.named("Bujji", bundle: .module, subdirectory: "Resources")
         let view = LottieAnimationView(animation: animation)
         view.wantsLayer = true
         view.layer?.backgroundColor = NSColor.clear.cgColor
